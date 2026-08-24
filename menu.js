@@ -143,7 +143,8 @@ btndata.addEventListener("click", () => {
         openPopup1();
     }
 });
-
+//text
+const textdata = document.getElementById("text_data");
 
 
 
@@ -181,6 +182,7 @@ function openPopup1(){
     popup1.style.display = "block";
     requestAnimationFrame(()=>{
         popup1.classList.add("show");
+        textdata.textContent = "\tHi this is my project for work or my portfolio. \n\nyes";
     });
 }
 function closePopup1(){

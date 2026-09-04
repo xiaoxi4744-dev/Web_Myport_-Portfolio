@@ -3,35 +3,62 @@
     padding:0;
     box-sizing:border-box;
 }
-body{
-    background:rgb(0, 0, 0);
 
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100vh;
-
-    background-image: url("img/Map_1_thetreeoftheworld.png");
-    background-size: cover;      /* เต็มจอ */
-    background-position: center; /* อยู่กลาง */
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    overflow: hidden;
-
-
+body:has(#popup_data.show) #popup_mysatus {
+    transform: translate(calc(-50% + 400px), -50%);
 }
-/* NAV */
+
+/* =========================
+   VIDEO BACKGROUND
+========================= */
+.video-bg{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+    pointer-events:none;
+}
+.video-overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+    pointer-events:none;
+}
+
+body{
+    background:#000;
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+}
+
+
+/* =========================
+   NAV
+========================= */
+
 .nav{
     position:fixed;
     top:50px;
     left:50px;
-    margin-top: 100px;
+    margin-top:100px;
+
+    animation: float 4s ease-in-out infinite;
 }
 
+
 /* ปุ่ม */
+
 .main-btn,
 .item{
-
     width:60px;
     height:60px;
 
@@ -39,6 +66,7 @@ body{
     background:none;
     cursor:pointer;
 }
+
 .main-btn img,
 .item img{
     width:60px;
@@ -47,97 +75,128 @@ body{
     display:block;
     transition:.25s;
 }
-/**/
+
 .main-btn:hover img,
 .item:hover img{
     transform:scale(1.08);
 }
 
+
+/* Menu */
+
 .menu{
     display:flex;
     flex-direction:column;
     gap:10px;
+
     max-height:0;
     overflow:hidden;
-    transition:max-height .5s;
 
+    transition:max-height .5s;
 }
+
 .menu.show{
     max-height:600px;
 }
+
 .item{
     opacity:0;
     transform:translateY(-30px);
+
     transition:.35s;
 }
+
 .menu.show .item{
     opacity:1;
     transform:translateY(0);
 }
+
 .menu.show .item:nth-child(1){
     transition-delay:.05s;
 }
+
 .menu.show .item:nth-child(2){
     transition-delay:.15s;
 }
+
 .menu.show .item:nth-child(3){
     transition-delay:.25s;
 }
+
 .menu.show .item:nth-child(4){
     transition-delay:.35s;
 }
 
-/*Time bar*/
+
+/* =========================
+   TIME BAR
+========================= */
+
 .datetime{
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    
-    width: 280px;
+    position:fixed;
 
-    color: rgb(241, 241, 241);
+    top:20px;
+    right:20px;
 
-    font-family: Arial, Helvetica, sans-serif;
-    text-align: right;
-    /*text-shadow: 0 0 8px #00e5ff;*/
+    width:280px;
+
+    color:rgb(241,241,241);
+
+    font-family:Arial, Helvetica, sans-serif;
+    text-align:right;
 }
+
 #clock{
-    font-size: 42px;
-    font-weight: bold;
-    margin-bottom: 15px;
-    
-    background: rgba(167, 165, 165, 0.35);
-    padding:10px;
-    backdrop-filter: blur(5px);
+    font-size:42px;
+    font-weight:bold;
 
-    
+    margin-bottom:15px;
+
+    background:rgba(167,165,165,0.35);
+
+    padding:10px;
+
+    backdrop-filter:blur(5px);
 }
+
 #calendar{
     background:rgba(255,255,255,.08);
-    border: 1px solid rgba(0,229,255,.4);
+
+    border:1px solid rgba(0,229,255,.4);
+
     backdrop-filter:blur(10px);
+
     border-radius:12px;
+
     padding:15px;
+
     font-size:15px;
 }
 
 #calendar table{
-     width:100%;
+    width:100%;
+
     border-collapse:separate;
     border-spacing:8px;
+
     text-align:center;
 }
 
-/* Hp bar*/
+
+/* =========================
+   HP BAR
+========================= */
+
 .Hp-box{
     position:fixed;
+
     width:450px;
     height:30px;
 
     background:#222;
+
     border:2px solid white;
 
-    /* ทรงเฉียง */
     clip-path:polygon(
         0% 10%,
         0% 0%,
@@ -145,9 +204,11 @@ body{
         90% 100%,
         0% 100%
     );
+
     overflow:hidden;
-    margin: 20px;
-    margin-left: 150px;
+
+    margin:20px;
+    margin-left:150px;
 
     z-index:2;
 }
@@ -155,14 +216,16 @@ body{
 #Hp-bar{
     width:50%;
     height:100%;
+
     background:linear-gradient(
         90deg,
         #00ff00,
         #00aa00
     );
+
     transition:width .5s;
 
-     clip-path:polygon(
+    clip-path:polygon(
         0% 10%,
         0% 0%,
         100% 0%,
@@ -170,17 +233,19 @@ body{
         0% 100%
     );
 }
+
 #Hp-text{
-    color: #ffffff;
+    color:#ffffff;
 
     position:fixed;
+
     top:10px;
     left:20px;
 
-    width: 650px;
-    height: 50px;
+    width:650px;
+    height:50px;
 
-     clip-path:polygon(
+    clip-path:polygon(
         0% 10%,
         0% 0%,
         100% 0%,
@@ -188,106 +253,1072 @@ body{
         0% 100%
     );
 
-    background: rgba(128, 128, 127, 0.25);
+    background:rgba(128,128,127,0.25);
+
     backdrop-filter:blur(10px);
 
-    
-    padding: 5px ;
-    padding-top: 20px;
-    padding-left: 25px;
+    padding:5px;
+    padding-top:20px;
+    padding-left:25px;
 
-    font-family: Arial, Helvetica, sans-serif;
+    font-family:Arial, Helvetica, sans-serif;
     font-weight:bold;
 
     z-index:1;
 }
 
-.myname{
-    position: relative;
 
-    text-align:center;
+/* =========================
+   POPUP
+========================= */
 
-    font-family: Arial, Helvetica, sans-serif;
-
-    top: 20้มานั่งรอpx;
-    color:rgb(9, 9, 9);
-    font-size:28px;
-    font-weight:bold;
-}
-
-.line{
-
-    position: fixed;
-    top:10%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    width:80%;
-    height:2px;
-    background:rgb(148, 146, 146);
-}
-
-/* popup */
 .popup_mysatus{
-    position: fixed;
+
+    position:fixed;
     top:50%;
     left:50%;
-    transform:translate(-50%,-50%);
 
+    transform:translate(-50%,-50%);
     width:350px;
-    height:600px;
-    background: linear-gradient(
+    height:620px;
+
+    background:linear-gradient(
         to top,
         #ffffff,
-        rgb(255, 255, 255)
+        rgb(255,255,255)
     );
-
-    border-radius: 10px;    
-     
-
+    border-radius:10px;
     display:none;
-
-    clip-path: inset(50% 0 50% 0);
+    clip-path:inset(50% 0 50% 0);
     opacity:0;
     transition:
         clip-path .25s ease,
         opacity .25s ease;
     z-index:1000;
+
+    overflow:hidden;
+
 }
 
 .popup_mysatus.show{
-    clip-path: inset(0);
+    display:block;
+    clip-path:inset(0);
     opacity:1;
 }
-#my_img img{
-    width: 150px;
-    height: 200px;
-    transform:translate(70%,40%);
-    border:3px solid #9ea1a1
+
+
+/* =========================
+   NAME
+========================= */
+
+.myname{
+    position:absolute;
+    top:30px;
+    left:0;
+    width:100%;
+    margin:0;
+    padding:0;
+    text-align:center;
+    font-family:Arial, Helvetica, sans-serif;
+    color:rgb(9,9,9);
+    font-size: 20px;
+    font-weight:bold;
+    z-index:5;
 }
 
-/*text_data*/
-#text_data{
-    /*เว้นบรรทัด*/
-    white-space: pre-wrap;
-    tab-size: 4;
 
-    line-height: 1.8;
+/* =========================
+   LINE
+========================= */
+
+.line{
+    position:absolute;
+    top:65px;
+    left:50%;
+
+    width:80%;
+    height:2px;
+    transform:translateX(-50%);
+    background:rgb(148,146,146);
+
+    z-index:5;
+}
+
+.inline {
+    position: absolute;
+    bottom: 55px;
+    left: 10%;
+    width: 80%;
+    border: none;
+    border-top: 1px solid #444;
+}
+
+
+/* =========================
+   PROFILE IMAGE
+========================= */
+
+#my_img{
+    position:absolute;
+
+    top:100px;
+    left:0;
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+}
+
+#my_img img{
+    width:120px;
+    height:150px;
+
+    border:3px solid #9ea1a1;
+
+    transform:none;
+}
+
+
+/* =========================
+   TEXT DATA
+========================= */
+
+#text_data{
+    white-space:pre-wrap;
+
+    tab-size:4;
+
+    line-height:1.8;
+
     font-size:18px;
-    
+
+    border-radius:10px;
+}
+
+
+/* =========================
+   SKILL BAR
+========================= */
+
+.skill{
+    position:absolute;
+
+    top:275px;
+    left:5%;
+
+    width:90%;
+
+    display:flex;
+    justify-content:space-between;
+
+    flex-direction:column;
+
+    color:#060606;
+
+    font-size:15px;
+    font-weight:bold;
+
+    z-index:10;
+}
+
+/* =========================
+   Clicklink
+========================= */
+.Clicklink{
+    cursor:pointer;
+}
+
+/* =========================
+   FONT
+========================= */
+
+.font-main{
+    padding-left: 4px;
+    margin: 3px;
+
+    font-family:Arial, Helvetica, sans-serif;
+    border: 2px solid;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    color: #928d8d;
+    text-shadow:
+        1px 1px 0 rgba(255,255,255,.7),
+        0 2px 4px rgba(0,0,0,.25);
+}
+
+h1{
+    padding: 4px;
+    margin: 1px;
+    color: #5b5959;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size: 24px;
+}
+.btn-submit{
+
+    background-color: #444;
+    color: #ffffff;
+
+    border-radius: 7px;
+    margin-top: 7px;
+    padding: 7px;
+    font-size: 10px;
+    cursor:pointer;
+}
+.btn-submit:hover {
+    transform:scale(1.08);
+    filter: brightness(0.65);
+}
+
+/* =========================
+   Aboutme
+========================= */
+
+.modal {
+    font-family:Arial, Helvetica, sans-serif;
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+}
+.modal-box {
+    position: relative;
+    width: 90%;
+    max-width: 500px;
+    padding: 30px;
+    padding-bottom: 70px;
+    background: #c3c2c2;
+    color: rgb(12, 12, 12);
+    border: 1px solid #b1adad;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: popup 0.3s ease;
+}
+.modal-box h2 {
+    margin-bottom: 20px;
+}
+.modal-box p {
+    line-height: 1.8;
+    color: #111111;
+}
+.close {
+    position: absolute;
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    bottom: 3px;
+
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+.close img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+.close:hover img {
+    transform:scale(1.08);
+    filter: brightness(0.65);
+}
+/* =========================
+   popup 2
+========================= */
+#text_pop2 {
+
+    padding-left: 4px;
+    margin: 50px 10px 10px;
+    padding: 15px; 
+    transform: translateY(220px);
+
+    font-family: Arial, Helvetica, sans-serif;
+    border: 2px solid;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    color: #928d8d;
+
+    text-shadow:
+        1px 1px 0 rgba(255,255,255,.7),
+        0 2px 4px rgba(0,0,0,.25);
+}
+
+.contact-intro {
+    border: 2px #000 solid;
+
+    margin: 0 auto 25px;
+    max-width: 500px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #aaa;
+}
+.border-1 {
+
+    border: 2px solid #6b6868;
+
+    border-radius: 5px;
+    padding: 8px 15px;
+    margin: 10px 5px;
+
+    box-sizing: border-box;
+
+}
+
+.inline2 {
+    width: 90%;
+    height: 2px;
+    margin: 10px auto 20px;
+    background: #444;
+    border: none;
+
+}
+
+
+/* =========================
+   popup3
+========================= */
+
+.popup_mysatu3 {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 750px;
+    height: 420px;
+    background: #f0f0f0;
     border-radius: 10px;
 
+    display: none;
+
+    opacity: 0;
+    clip-path: inset(50% 0 50% 0);
+    transform: translate(-50%, -50%) scale(.8);
+    transition:
+        clip-path .25s ease,
+        opacity .25s ease,
+        transform .25s ease;
+    z-index: 2000;
+    overflow: hidden;
 }
 
-/* Skill bar */
-.skill{
+/* ตอนเปิด */
+.popup_mysatu3.show {
+    display: block;
+    opacity: 1;
+    clip-path: inset(0);
+    transform: translate(-50%, -50%) scale(1);
+    
+}
+
+#popup_contact {
+    position: relative;
+    padding: 28px 32px;
+    box-sizing: border-box;
+}
+
+/* หัวเรื่อง */
+.title_contact {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 0 0 8px 0;
+    letter-spacing: .3px;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* คอลัมน์หลัก */
+.colum_contact {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+/* แถวแต่ละอัน: กล่องซ้าย + รูปวงกลมขวา */
+.row_contact {
+    display: flex;
     align-items: center;
-    width: 90%;
-    margin: 12px auto Spx;
-    color: #ffffff;
-    font-size: 15px;
+    gap: 22px;
+}
+
+/* กล่องข้อความฝั่งซ้าย */
+.box_text_contact {
+    flex: 1;
+    border: 2px solid #111;
+    border-radius: 22px;
+    padding: 18px 22px;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #111;
+    background: #fff;
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .04);
+    transition: all .2s ease;
+}
+
+.box_text_contact:hover {
+    background: #fafbff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .08);
+}
+
+/* วงกลมรูปภาพฝั่งขวา */
+.img_contact {
+    width: 92px;
+    height: 92px;
+    border: 2px solid #111;
+    border-radius: 50%;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #6b7280;
+    flex-shrink: 0;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.img_contact:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+}
+
+.img_contact img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ตอนเปิด */
+.popup_mysatu3.show {
+    display: block;
+    opacity: 1;
+    clip-path: inset(0);
+    transform: translate(-50%, -50%) ;
+}
+
+
+
+/* =========================
+   POPUP 4 - AWARDS
+========================= */
+.popup_mysatu4 {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    /* ขนาด Popup */
+    width: 750px !important;
+    height: 420px !important;
+    /* ไม่ให้ใหญ่เกินหน้าจอ */
+    max-width: 90vw;
+    max-height: 90vh;
+    box-sizing: border-box;
+    background: #cbcbcb;
+    border-radius: 10px;
+    display: none;
+    opacity: 0;
+    clip-path: inset(50% 0 50% 0);
+    transform: translate(-50%, -50%) scale(.8);
+    transition:
+        clip-path .25s ease,
+        opacity .25s ease,
+        transform .25s ease;
+    z-index: 2000;
+    overflow: hidden;
+}
+
+/* =========================
+   ตอนเปิด Popup
+========================= */
+.popup_mysatu4.show {
+    display: block;
+    opacity: 1;
+    clip-path: inset(0);
+    transform: translate(-50%, -50%) ;
+}
+
+/* =========================
+   AWARDS CONTAINER
+========================= */
+#popup_awards {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* =========================
+   TITLE
+========================= */
+.title_awards {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333333;
+    margin: 0 0 15px 0;
+    letter-spacing: .5px;
+    flex-shrink: 0;
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+/* เส้นใต้หัวข้อ */
+.title_awards::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin: 8px auto 0;
+    background:
+        linear-gradient(
+            90deg,
+            #f59e0b,
+            #d97706
+        );
+    border-radius: 5px;
+}
+
+/* =========================
+   AWARDS GRID (ปรับ colums ให้กว้างขึ้นเพื่อไม่ให้ล้น)
+========================= */
+.awards-grid {
+    display: grid;
+    /* ปรับคอลัมน์ให้กว้างขึ้นเพื่อ承载 ภาพexplode ที่มีขนาดใหญ่ */
+    grid-template-columns:
+        160px   /* คอลัมน์ 1: ภาพตั้ง + ภาพแนวนอนซ้าย */
+        340px   /* คอลัมน์ 2: ภาพใหญ่ + ภาพตรงกลาง */
+        180px;  /* คอลัมน์ 3: ปุ่ม + ภาพขวา */
+    grid-template-rows:
+        180px   /* แถวบน */
+        110px;  /* แถวล่าง */
+    column-gap: 20px;       /* เพิ่มช่องว่างแนวนอนให้ห่างกันชัดเจนขึ้น */
+    row-gap: 20px;          /* เพิ่มช่องว่างแนวตั้ง */
+    align-items: start;
+    justify-items: stretch; /* ทำให้ img เริ่มต้นจากขอบสุดของ column */
+    width: 100%;
+    max-width: 710px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* =========================
+   IMAGE BOX (ทำให้รูปภาพ fit grid column)
+========================= */
+.img-box {
+    background: #ffffff;
+    border: 2px solid #d1d5db;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 100%;          /* : ทำให้กว้าง 100% ของ column */
+    height: 100%;         /* สูง 100% ของ row */
+    padding: 0;
+    margin: 0;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Hover */
+.img-box:hover {
+    border-color: #9ca3af;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .12);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   VERTICAL IMAGE (คอลัมน์ 1 แถวบน)
+========================= */
+.vertical-img {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: stretch;
+}
+
+/* =========================
+   LARGE IMAGE (คอลัมน์ 2 แถวบน)
+========================= */
+.large-img {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: stretch;
+}
+
+/* =========================
+   BUTTON COLUMN (คอลัมน์ 3 แถวบน)
+========================= */
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    height: 100%;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: stretch;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* =========================
+   BUTTON
+========================= */
+.btn {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 2px solid #d1d5db;
+    background: #ffffff;
+    color: #4b5563;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: Arial, Helvetica, sans-serif;
+    cursor: pointer;
+    transition: all .2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+    box-sizing: border-box;
+}
+
+.btn:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+    color: #1f2937;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .1);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* =========================
+   BOTTOM IMAGES (คอลัมน์ 1, 2, 3 แถวล่าง)
+========================= */
+.h-img-1 {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: stretch;
+}
+
+.h-img-2 {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: stretch;
+}
+
+.h-img-3 {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: stretch;
+}
+
+
+
+
+
+/* =========================
+   GAME LEVEL MAP
+========================= */
+
+.game-map {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 600px;
+    z-index: 10;
+    pointer-events: none;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.map-title {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: white;
+    text-shadow:
+        0 2px 10px rgba(0,0,0,.8);
+}
+
+.map-title span {
+    display: block;
+    font-size: 28px;
     font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.map-title small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    opacity: .7;
+}
+
+
+/* =========================
+   LEVEL MAP
+========================= */
+
+.level-map {
+    position: absolute;
+    inset: 80px 0 0 0;
+}
+
+
+/* =========================
+   LEVEL BOX
+========================= */
+
+.level-box {
+    position: absolute;
+    width: 145px;
+    height: 100px;
+    border: 2px solid rgba(255,255,255,.8);
+    border-radius: 14px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.22),
+            rgba(0,0,0,.45)
+        );
+    backdrop-filter: blur(8px);
+    color: white;
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.35),
+        inset 0 0 20px rgba(255,255,255,.05);
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+
+/* hover */
+.level-box:hover {
+    transform: scale(1.08);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.4),
+            rgba(0,0,0,.35)
+        );
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.55),
+        0 0 25px rgba(255,255,255,.25);
+}
+
+
+/* =========================
+   LEVEL POSITION
+========================= */
+.level-1 {
+    left: 80px;
+    top: 230px;
+}
+
+.level-2 {
+    left: 260px;
+    top: 100px;
+}
+
+.level-3 {
+    left: 450px;
+    top: 250px;
+}
+
+.level-4 {
+    left: 620px;
+    top: 100px;
+}
+
+
+/* =========================
+   LEVEL TEXT
+========================= */
+.level-number {
+    display: block;
+    font-size: 25px;
+    font-weight: bold;
+    opacity: .9;
+}
+
+.level-name {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.level-status {
+    display: block;
+    margin-top: 8px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    opacity: .65;
+}
+
+
+/* =========================
+   CONNECTION LINE
+========================= */
+
+.level-line {
+    position: absolute;
+    height: 2px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.1),
+            rgba(255,255,255,.7),
+            rgba(255,255,255,.1)
+        );
+    transform-origin: left center;
+    opacity: .5;
+}
+
+
+/* Level 1 → 2 */
+.line-1 {
+    left: 210px;
+    top: 280px;
+    width: 180px;
+    transform:
+        rotate(-35deg);
+}
+
+
+/* Level 2 → 3 */
+.line-2 {
+    left: 390px;
+    top: 150px;
+    width: 180px;
+    transform:
+        rotate(35deg);
+}
+
+
+/* Level 3 → 4 */
+.line-3 {
+    left: 590px;
+    top: 290px;
+    width: 170px;
+    transform:
+        rotate(-35deg);
+}
+
+
+/* =========================
+   LEVEL POPUP
+========================= */
+.level-popup {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.45);
+    backdrop-filter: blur(5px);
+    z-index: 3000;
+}
+
+.level-popup.show {
+    display: flex;
+}
+
+.level-popup-box {
+    position: relative;
+    width: 85vw;
+    height: 90vh;
+    max-width: 1200px;
+    padding: 45px 12px 12px;
+    background: #fefcfc;
+    border-radius: 20px;
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.6);
+    animation:
+        levelPopup .3s ease;
+    overflow: hidden;
+}
+
+
+/* close */
+.level-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #333;
+}
+
+
+.level-close:hover {
+    transform: scale(1.1);
+}
+
+
+/* =========================
+   POPUP ANIMATION
+========================= */
+@keyframes levelPopup {
+    from {
+        opacity: 0;
+        transform:
+            scale(.7)
+            translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform:
+            scale(1)
+            translateY(0);
+    }
+}
+
+
+/* =========================
+   PDF VIEWER
+========================= */
+
+.pdf-container {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background: #555;
+    border-radius: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+
+/* PDF */
+.pdf-viewer {
+    width: 794px;
+    height: 1123px;
+    min-width: 794px;
+    min-height: 1123px;
+    border: none;
+    background: white;
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.5);
+    flex-shrink: 0;
+}
+/* png */
+/* =========================
+   LEVEL CONTENT
+========================= */   
+#levelPopupContent {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* =========================
+   LEVEL 2 CONTENT
+========================= */
+.level2-content {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 20px;
+    box-sizing: border-box;
+    background: #555;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+/* =========================
+   DOCUMENT ITEM
+========================= */
+.document-item {
+    width: 700px;
+    flex-shrink: 0;
+    background: white;
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.5);
+}
+
+/* =========================
+   PNG / IMAGE
+========================= */
+.resume-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+
+}
+
+/* =========================
+   PDF
+========================= */
+.document-item .pdf-viewer {
+    display: block;
+    width: 100%;
+    height: 900px;
+    border: none;
+    background: white;
+
 }
 
 
@@ -300,26 +1331,78 @@ body{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   ANIMATION
+========================= */
 
 @keyframes float{
+
     0%{
-        transform: translateY(0);
+        transform:translateY(0);
     }
+
     50%{
-        transform: translateY(-9px);
+        transform:translateY(-9px);
     }
+
     100%{
-        transform: translateY(0);
+        transform:translateY(0);
     }
 }
 
+
 @keyframes popup{
+
     from{
         transform:scale(.8);
         opacity:0;
     }
+
     to{
         transform:scale(1);
         opacity:1;
+    }
+}
+
+
+/* =========================
+   POPUP FLOAT
+========================= */
+
+.popup-float.show{
+    animation: popupFloat 4s ease-in-out infinite;
+
+}
+
+@keyframes popupFloat{
+    0%{
+        margin-top:0;
+    }
+    50%{
+        margin-top:-10px;
+    }
+    100%{
+        margin-top:0;
     }
 }

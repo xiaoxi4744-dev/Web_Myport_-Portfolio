@@ -3,10 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Myport</title>
     <link rel="stylesheet" href="menu.css">
 </head>
 <body>
+
+    <video class="video-bg" autoplay muted loop playsinline>
+        <source src="img/World_Tree_sways_in_breeze_202609011019.mp4" type="video/mp4">
+    </video>
+        <div class="video-overlay"></div>
+
+
     
     <div class="nav">
 
@@ -18,10 +25,10 @@
         <button class="item" id="btnData">
             <img src="img/menu/Ringed_Men.png">
         </button>
-        <button class="item">
+        <button class="item" id="btnContact">
             <img src="img/menu/Ringed_Message.png">
         </button>
-        <button class="item">
+        <button class="item" id="award">
             <img src="img/menu/Ringed_Location.png">
         </button>
         <button class="item">
@@ -43,30 +50,211 @@
 <div id="Hp-text">Admin</div>
 
 <!-- popup main -->
-<div id="popup_mysatus" class="popup_mysatus">
+<div id="popup_mysatus" class="popup_mysatus popup-float">
     
     <div class="line"></div>
-    <h1 class="myname">Xiao</h1>
+
+    <p class="myname">Mr.Aphiwat pikoengam </p><br>
+    
     <div id="my_img">
         <img src="img/myimg.png" alt="no img">
     </div>
 
     <!-- Skill bar -->
-<div class="skill">
-        <span></span>
-        <span></span>
-    </div>
-    <div class="progress">
-        <div class="progress-bar java-bar"></div>
+    <div class="skill">
+        <h1 > Skill</h1>
+            <p class="font-main">HTML/CSS/JS</p>
+            <p class="font-main">Java Spring-Boot</p>
+            <p class="font-main">React</p>
+            <p class="font-main">Github</p>
+            <p class="font-main">python</p>
+            <p class="font-main">SQL / Mysql / Maraidb</p>
+            <p class="font-main">Server Network Ubutu</p>
+            
+            <div><button class="btn-submit" type="submit" onclick="aboutme()"> About me </button></div>
+
+<!-- aboutme -->
+            <div id="aboutModal" class="modal">
+                <div class="modal-box">
+                    
+                    <h2> About Me</h2>
+                    <p>
+                        Hello! My name is Xiao.
+                        I’m a student majoring in Computer Education
+                    </p>
+                    <p>
+                        I’m interested in web development, API and backend systems, 
+                        database management, and application development
+                    </p>
+                    <p>
+                        I enjoy building real-world projects and learning new 
+                        technologies through hands-on experience.
+                    </p>
+
+                    <div class="inline"></div>
+
+                    <button class="close" onclick="closeAbout()">
+                        <img src="img/No.png" alt="Cancel">
+                    </button>
+
+                </div>
+            </div>
+
     </div>
 </div>
 
-<div id="popup_data" class="popup_mysatus">
-    <div>
-        <p id="text_data"></p>
+
+
+<!-- popup 2 -->
+<div id="popup_data" class="popup_mysatus popup-float" class="contact_page">
+    <div >
+        <div class="myname">
+
+            <h2 id="text_data" >CONTACT ME</h2>
+            <p class="inline2"></p>
+
+            <h1 class="border-1" >Let's build something awesome together!</h1>   
+            <h1 class="border-1">Let's Get In Touch</h2>
+
+        </div>
+
+    <div id="text_pop2">
+
+        <a onClick="GithubLink()" >
+            <h1 class="Clicklink" >
+                <img src="img/github_icon.png.webp" width="50" height="50"> My Github
+            </h1>
+        </a>
+
+        <a onClick="IGlink()">
+            <h1 class="Clicklink" >
+                <img src="img/ig_icon.png" width="50" height="50">  My IG
+            </h1>
+        </a>
+
+        <a onClick="Facebooklink()">
+            <h1 class="Clicklink">
+                <img src="img/Facebook_icon.svg.webp" width="50" height="50"> My Facebook 
+            </h1>
+        </a>
+
+        <p>Emil : xiaoxi4744@icloud.com</p>
+
+    </div>
+
+    </div>
+</div>
+
+<!-- popup 3 -->
+<div id="popup_contact" class="popup_mysatu3 ">
+    <h2 class="title_contact">My Educational Journey</h2>
+
+    <div class="colum_contact">
+        <div class="row_contact">
+            <div class="box_text_contact">Chumchon Nong Hin School (4-6) GPA 3.40</div>
+            <div class="img_contact"><img src="img/images-2.jpeg"></div>
+        </div>
+
+        <div class="row_contact">
+            <div class="box_text_contact">Nonghinwittayakom School (1-3) GPA 3.42<br>Nonghinwittayakom School (4-6) GPA 3.21</div>
+            <div class="img_contact"><img src="img/images.jpeg"></div>
+        </div>
+
+        <div class="row_contact">
+            <div class="box_text_contact">Loei Rajabhat University</div>
+            <div class="img_contact"><img src="img/lru-logo.png"></div>
+        </div>
+    </div>
+</div>
+
+<!-- popup 4: Awards & Recognition -->
+<div id="popup_awards" class="popup_mysatu4 ">
+    <p class="title_awards">Awards & Recognition</p>
+    <div class="awards-grid">
+        <div class="img-box vertical-img">
+            <img src="img/awards/img2.png" alt="Vertical Award">
+        </div>
+        <div class="img-box large-img">
+            <img src="img/awards/img3.png" alt="Main Certificate">
+        </div>
+        <div class="btn-group">
+            <button class="btn" onClick="award1()">Start 2024</button>
+            <button class="btn" onClick="award2()">TJ-SSF2023</button>
+        </div>
+        <div class="img-box h-img-1">
+            <img src="img/awards/img1.png" alt="Award 1">
+        </div>
+        <div class="img-box h-img-2">
+            <img src="img/awards/img5.png" alt="Award 2">
+        </div>
+        <div class="img-box h-img-3">
+            <img src="img/awards/img4.png" alt="Award 3">
+        </div>
+    </div>
+</div>
+
+<!-- main -->
+ <!-- =========================
+     GAME LEVEL MAP
+========================= -->
+<div class="game-map ">
+
+    <div class="map-title">
+        <span>My Portfolio</span>
+        <small>SELECT A MY PROJECT</small>
+    </div>
+
+    <div class="level-map">
+
+        <!-- Level 1 -->
+        <button class="level-box level-1" onclick="openLevel(1)">
+            <span class="level-number">01</span>
+            <span class="level-name">My Portfolio</span>
+            <span class="level-status">START</span>
+        </button>
+
+        <div class="level-line line-1"></div>
+
+        <!-- Level 2 -->
+        <button class="level-box level-2" onclick="openLevel(2)">
+            <span class="level-number">02</span>
+            <span class="level-name">Resume</span>
+            <span class="level-status">LOCKED</span>
+        </button>
+
+        <div class="level-line line-2"></div>
+
+        <!-- Level 3 -->
+        <button class="level-box level-3" onclick="openLevel(3)">
+            <span class="level-number">03</span>
+            <span class="level-name">PROJECTS</span>
+            <span class="level-status">LOCKED</span>
+        </button>
+
+        <div class="level-line line-3"></div>
+
+        <!-- Level 4 -->
+        <button class="level-box level-4" onclick="openLevel(4)">
+            <span class="level-number">04</span>
+            <span class="level-name">AWARDS</span>
+            <span class="level-status">LOCKED</span>
+        </button>
+
     </div>
 
 </div>
+
+
+<!-- LEVEL POPUP -->
+<div id="levelPopup" class="level-popup">
+    <div class="level-popup-box">
+        <button class="level-close" onclick="closeLevel()">
+            ×
+        </button>
+        <div id="levelPopupContent"></div>
+    </div>
+</div>
+
 
 
 

@@ -97,7 +97,7 @@ function updateHP(){
     let hour = now.getHours();
 
     // ลดเลือดตามเวลา
-    let hp = 100 - (hour * 5);
+    let hp = 100 - (hour * 3);
     if(hp < 0){
         hp = 0;
     }
@@ -125,10 +125,18 @@ updateHP();
 //popup
 const popup = document.getElementById("popup_mysatus");
 const popup1 = document.getElementById("popup_data");
+const popup2 = document.getElementById("popup_contact");
+const popup3 = document.getElementById("popup_awards");
+
+//btn
 const btndata = document.getElementById("btnData");
+const btncontart = document.getElementById("btnContact");
+const btnaward = document.getElementById("award");
 
 toggle.addEventListener("click", () => {
         closePopup1();
+        closePopup2();
+        closePopup3();
     if (popup.style.display === "block") {
         closePopup();
     } else {
@@ -143,8 +151,48 @@ btndata.addEventListener("click", () => {
         openPopup1();
     }
 });
+
+//popup2
+btncontart.addEventListener("click", () => {
+    if (popup2.style.display === "block") {
+        closePopup2();
+    } else {
+        openPopup2();
+    }
+});
+
+//popup3
+btnaward.addEventListener("click", () => {
+    if (popup3.style.display === "block") {
+        closePopup3();
+    } else {
+        openPopup3();
+    }
+});
+
+
+
 //text
-const textdata = document.getElementById("text_data");
+const text_data = document.getElementById("text_data");
+
+//GithubLink
+function GithubLink(){
+    window.open("https://github.com/xiaoxi4744-dev", "_blank")
+}
+function IGlink(){
+    window.open("https://www.instagram.com/xiao_8xi/", "_blank")
+}
+function Facebooklink(){
+    window.open("https://web.facebook.com/phm.rak.k.haw.chi.thea.kha.b.b", "_blank")
+}
+
+
+function award1(){
+    alert("  Nong Hin Wittayakom School, under the Secondary Educational Service Area Office Loei–Nong Bua Lamphu, is a partner school of Yamagata Prefectural Tohgakkan Junior & Senior High School in Japan.From July 17–26, 2024, I participated in START2024 (Study Assembly of Research at Tohgakkan), an International English Presentation Competition held in the Tohoku region of Japan.The competition consisted of 30 teams, divided into five subject-based rooms, with six teams in each room. The participating teams included 26 teams from Japan, one team from Malaysia, one team from Taiwan, and two teams from Thailand: Naresuan University Demonstration School (Secondary Division) and Nong Hin Wittayakom School.")
+}
+function award2(){
+    alert(" Development of Titration Equivalence Point Warning  Software by Measuring the Colors of the Acid-base  Indicator Solutions")
+}
 
 
 
@@ -154,7 +202,13 @@ const textdata = document.getElementById("text_data");
 
 
 
-
+//about me
+function aboutme() {
+    document.getElementById("aboutModal").style.display = "flex";
+}
+function closeAbout() {
+    document.getElementById("aboutModal").style.display = "none";
+}
 
 
 
@@ -182,7 +236,7 @@ function openPopup1(){
     popup1.style.display = "block";
     requestAnimationFrame(()=>{
         popup1.classList.add("show");
-        textdata.textContent = "\tHi this is my project for work or my portfolio. \n\nyes";
+        text_data.textContent = "\tCONTACT ME";
     });
 }
 function closePopup1(){
@@ -191,4 +245,134 @@ function closePopup1(){
     setTimeout(()=>{
         popup1.style.display = "none"
     },250);
+}
+
+//btn3
+function openPopup2(){
+    popup2.style.display = "block";
+    requestAnimationFrame(()=>{
+        popup2.classList.add("show");
+    });
+}
+function closePopup2(){
+    popup2.classList.remove("show");
+
+    setTimeout(()=>{
+        popup2.style.display = "none"
+    },250);
+}
+
+//btn4
+function openPopup3(){
+    popup3.style.display = "block";
+    requestAnimationFrame(()=>{
+        popup3.classList.add("show");
+    });
+}
+function closePopup3(){
+    popup3.classList.remove("show");
+
+    setTimeout(()=>{
+        popup3.style.display = "none"
+    },250);
+}
+
+
+// =========================
+// GAME LEVEL SYSTEM
+// =========================
+
+const levelPopup =
+    document.getElementById("levelPopup");
+
+const levelPopupContent =
+    document.getElementById("levelPopupContent");
+
+function openLevel(level) {
+
+    levelPopup.classList.add("show");
+    if(level === 1){
+    levelPopupContent.innerHTML = `
+        <div class="pdf-container">
+            <iframe
+                src="pdf/mypdf.pdf"
+                class="pdf-viewer"
+                title="Profile PDF">
+            </iframe>
+        </div>
+    `;
+}
+
+    else if(level === 2){
+
+    levelPopupContent.innerHTML = `
+
+        <div class="level2-content">
+            <div class="document-item">
+                <img
+                    src="png/Computer Education Student Resume.png"
+                    class="resume-image"
+                    alt="Computer Education Student Resume">
+            </div>
+
+            <div class="document-item">
+                <iframe
+                    src="png/COMEDU.pdf"
+                    class="pdf-viewer"
+                    title="COMEDU PDF">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="document-item">
+            <img
+                src="png/project.png"
+                class="resume-image"
+                alt="Project">
+        </div>
+    `;
+
+}
+
+    else if(level === 3){
+        levelPopupContent.innerHTML = `
+            <div class="level2-content">
+            <div class="document-item">
+            <p class="myname"> Hari AI by api</p>
+                <video width="640" height="360" controls poster="thumbnail.jpg">
+                    <source src="mp4/Hari_v0.2.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            
+
+        `;
+
+    }
+
+    
+    else if(level === 4){
+        levelPopupContent.innerHTML = `
+            <h2>LEVEL 04</h2>
+            <h3>AWARDS</h3>
+            <p>
+                Awards & Recognition
+            </p>
+            <p>
+                START 2024
+            </p>
+            <p>
+                TJ-SSF 2023
+            </p>
+        `;
+
+    }
+
+}
+
+
+function closeLevel(){
+
+    levelPopup.classList.remove("show");
+
 }

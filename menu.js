@@ -336,12 +336,43 @@ function openLevel(level) {
 
     else if(level === 3){
         levelPopupContent.innerHTML = `
+
             <div class="level2-content">
             <div class="document-item">
-            <p class="myname"> Hari AI by api</p>
                 <video width="640" height="360" controls poster="thumbnail.jpg">
                     <source src="mp4/Hari_v0.2.mp4" type="video/mp4">
                 </video>
+            </div>
+
+            <div class="proj">
+                <ol>
+                    <li>
+                        <strong>Hari AI is not limited to using APIs.</strong>
+                        It can also run local AI models. Hari can now read and process files as well.
+                    </li>
+
+                    <li>
+                        <strong>Why did we choose to use the OpenRouter API?</strong>
+                        Because when we use up the free credits or limits of one model,
+                        we can continue using other available models until their free limits are reached.
+                        This gives us more flexibility when using AI models.
+                    </li>
+
+                    <li>
+                        <strong>Hari stores its memory in files.</strong>
+                        When we have conversations with Hari, the conversation history is stored
+                        in an SQLite database. This allows the AI to remember what we have discussed
+                        and maintain context from previous conversations.
+                    </li>
+                </ol>
+                <p class="proj-end">
+                    This is just a small project, but it is a project that I am continuing
+                    to develop and improve.
+                </p>
+            </div>
+
+            <div>
+                <img width="640" height="360" src="png/hati12.png" >
             </div>
 
             

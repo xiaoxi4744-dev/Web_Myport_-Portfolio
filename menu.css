@@ -1321,6 +1321,12 @@ h1{
 
 }
 
+
+.h12{
+    color: #ffffff;
+}
+
+
 .proj {
     max-width: 900px;
     margin: 0 auto;
@@ -1342,7 +1348,7 @@ h1{
 }
 
 .proj li strong {
-    color: #c3c3c3;
+    color: #ffff;
 }
 
 .proj-end {
@@ -1354,6 +1360,8 @@ h1{
     text-align: center;
     color: #ffffff;
 }
+
+
 
 
 
@@ -1439,4 +1447,686 @@ h1{
     100%{
         margin-top:0;
     }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   TABLET / SMALL DESKTOP
+   769px - 1100px
+========================================================= */
+
+@media screen and (max-width: 1100px) {
+
+    /* -------------------------
+       MAIN GAME MAP
+       ย่อทั้งชุดพร้อมกัน
+       ไม่เปลี่ยนตำแหน่งภายใน
+    ------------------------- */
+
+    .game-map {
+        transform:
+            translate(-50%, -50%)
+            scale(.85);
+        transform-origin: center center;
+    }
+
+
+    /* -------------------------
+       MAIN PROFILE POPUP
+    ------------------------- */
+
+    .popup_mysatus {
+        max-width: calc(100vw - 30px);
+        max-height: calc(100vh - 30px);
+    }
+
+
+    /* -------------------------
+       CONTACT POPUP
+    ------------------------- */
+
+    .popup_mysatu3 {
+        max-width: calc(100vw - 30px);
+        max-height: calc(100vh - 30px);
+    }
+
+
+    /* -------------------------
+       AWARDS POPUP
+    ------------------------- */
+
+    .popup_mysatu4 {
+        max-width: calc(100vw - 30px);
+        max-height: calc(100vh - 30px);
+    }
+
+
+    /* -------------------------
+       LEVEL POPUP
+    ------------------------- */
+
+    .level-popup-box {
+        width: 92vw;
+        height: 90vh;
+    }
+
+
+    /* -------------------------
+       PROJECT CONTENT
+    ------------------------- */
+
+    .level2-content {
+        overflow-x: auto;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   768px ลงมา
+========================================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* =====================================================
+       NAV
+       ลดขนาด แต่ตำแหน่งเดิมยังคงแนวคิดเดิม
+    ===================================================== */
+
+    .nav {
+        top: 20px;
+        left: 20px;
+        margin-top: 70px;
+
+        transform: scale(.8);
+        transform-origin: top left;
+    }
+
+
+    /* =====================================================
+       TIME / CALENDAR
+    ===================================================== */
+
+    .datetime {
+        top: 10px;
+        right: 10px;
+
+        width: 200px;
+    }
+
+    #clock {
+        font-size: 28px;
+        padding: 7px;
+        margin-bottom: 8px;
+    }
+
+    #calendar {
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    #calendar table {
+        border-spacing: 4px;
+    }
+
+
+    /* =====================================================
+       HP
+    ===================================================== */
+
+    .Hp-box {
+        width: calc(100vw - 140px);
+        max-width: 450px;
+
+        margin-left: 90px;
+    }
+
+    #Hp-text {
+        width: calc(100vw - 30px);
+        max-width: 650px;
+
+        left: 10px;
+    }
+
+
+    /* =====================================================
+       PROFILE POPUP
+    ===================================================== */
+
+    .popup_mysatus {
+        width: 350px;
+        height: 620px;
+
+        max-width: 90vw;
+        max-height: 90vh;
+    }
+
+
+    /* =====================================================
+       CONTACT POPUP
+    ===================================================== */
+
+    .popup_mysatu3 {
+        width: 750px;
+        height: 420px;
+
+        max-width: 92vw;
+        max-height: 90vh;
+    }
+
+    #popup_contact {
+        overflow-y: auto;
+    }
+
+
+    /* =====================================================
+       AWARDS
+    ===================================================== */
+
+    .popup_mysatu4 {
+        width: 750px !important;
+        height: 420px !important;
+
+        max-width: 92vw;
+        max-height: 90vh;
+    }
+
+    #popup_awards {
+        overflow: auto;
+    }
+
+    .awards-grid {
+        min-width: 700px;
+    }
+
+
+    /* =====================================================
+       GAME MAP
+       สำคัญ:
+       ย่อทั้ง map ไม่เปลี่ยนค่า level
+    ===================================================== */
+
+    .game-map {
+        width: 800px;
+        height: 600px;
+
+        transform:
+            translate(-50%, -50%)
+            scale(.68);
+
+        transform-origin: center center;
+    }
+
+
+    /* =====================================================
+       LEVEL POPUP
+    ===================================================== */
+
+    .level-popup-box {
+        width: 94vw;
+        height: 90vh;
+
+        padding: 45px 8px 8px;
+    }
+
+
+    /* =====================================================
+       LEVEL CONTENT
+    ===================================================== */
+
+    #levelPopupContent {
+        overflow: hidden;
+    }
+
+
+    /* =====================================================
+       LEVEL 2
+    ===================================================== */
+
+    .level2-content {
+        overflow-x: auto;
+        overflow-y: auto;
+        align-items: center;
+    }
+
+
+    /* =====================================================
+       DOCUMENT
+    ===================================================== */
+
+    .document-item {
+        width: 700px;
+        max-width: none;
+    }
+
+
+    /* =====================================================
+       PROJECT
+    ===================================================== */
+
+    .proj {
+        max-width: 900px;
+    }
+
+
+    /* =====================================================
+       VIDEO / IMAGE
+       เฉพาะของที่อยู่ใน PROJECT
+    ===================================================== */
+
+    .proj video,
+    .proj img {
+        max-width: 100%;
+        height: auto;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   480px ลงมา
+========================================================= */
+
+@media screen and (max-width: 480px) {
+
+    /* =====================================================
+       NAV
+    ===================================================== */
+
+    .nav {
+        top: 10px;
+        left: 10px;
+        margin-top: 60px;
+
+        transform: scale(.65);
+        transform-origin: top left;
+    }
+
+
+    /* =====================================================
+       TIME
+    ===================================================== */
+
+    .datetime {
+        top: 8px;
+        right: 8px;
+
+        width: 150px;
+    }
+
+    #clock {
+        font-size: 20px;
+        padding: 5px;
+        margin-bottom: 5px;
+    }
+
+    #calendar {
+        padding: 5px;
+        font-size: 9px;
+    }
+
+    #calendar table {
+        border-spacing: 2px;
+    }
+
+
+    /* =====================================================
+       HP
+    ===================================================== */
+
+    .Hp-box {
+        width: calc(100vw - 80px);
+        height: 25px;
+
+        margin-top: 55px;
+        margin-left: 70px;
+    }
+
+    #Hp-text {
+        top: 50px;
+        left: 5px;
+
+        width: calc(100vw - 10px);
+        height: 35px;
+
+        padding-top: 11px;
+        padding-left: 12px;
+
+        font-size: 10px;
+    }
+
+
+    /* =====================================================
+       PROFILE
+    ===================================================== */
+
+    .popup_mysatus {
+        width: 92vw;
+        height: 88vh;
+    }
+
+
+    /* =====================================================
+       ABOUT ME
+    ===================================================== */
+
+    .modal-box {
+        width: 92vw;
+        max-width: 500px;
+
+        padding: 20px;
+        padding-bottom: 65px;
+    }
+
+
+    /* =====================================================
+       CONTACT
+    ===================================================== */
+
+    .popup_mysatu3 {
+        width: 94vw;
+        height: 85vh;
+    }
+
+    #popup_contact {
+        overflow-y: auto;
+    }
+
+    .title_contact {
+        font-size: 18px;
+    }
+
+    .colum_contact {
+        gap: 10px;
+    }
+
+    .row_contact {
+        gap: 8px;
+    }
+
+    .box_text_contact {
+        padding: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        min-height: 60px;
+    }
+
+    .img_contact {
+        width: 60px;
+        height: 60px;
+        flex-shrink: 0;
+    }
+
+
+    /* =====================================================
+       AWARDS
+       คง grid เดิม ไม่บีบจน layout แตก
+    ===================================================== */
+
+    .popup_mysatu4 {
+        width: 95vw !important;
+        height: 85vh !important;
+    }
+
+    #popup_awards {
+        overflow: auto;
+    }
+
+    .awards-grid {
+        min-width: 700px;
+    }
+
+
+    /* =====================================================
+       GAME MAP
+       ย่อจากของเดิม 800x600
+    ===================================================== */
+
+    .game-map {
+        width: 800px;
+        height: 600px;
+
+        transform:
+            translate(-50%, -50%)
+            scale(.52);
+
+        transform-origin: center center;
+    }
+
+
+    /* =====================================================
+       LEVEL POPUP
+    ===================================================== */
+
+    .level-popup-box {
+        width: 96vw;
+        height: 92vh;
+
+        padding:
+            40px
+            5px
+            5px;
+    }
+
+
+    /* =====================================================
+       LEVEL CONTENT
+    ===================================================== */
+
+    .level2-content {
+        overflow-x: auto;
+        overflow-y: auto;
+    }
+
+
+    /* =====================================================
+       DOCUMENT
+    ===================================================== */
+
+    .document-item {
+        width: 700px;
+    }
+
+
+    /* =====================================================
+       PROJECT
+    ===================================================== */
+
+    .proj {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL PHONE
+   320px ลงมา
+========================================================= */
+
+@media screen and (max-width: 320px) {
+
+    .nav {
+        top: 5px;
+        left: 5px;
+        margin-top: 55px;
+
+        transform: scale(.55);
+    }
+
+
+    .datetime {
+        width: 125px;
+    }
+
+    #clock {
+        font-size: 17px;
+    }
+
+    #calendar {
+        font-size: 8px;
+    }
+
+
+    .Hp-box {
+        margin-left: 60px;
+        width: calc(100vw - 70px);
+    }
+
+
+    #Hp-text {
+        font-size: 9px;
+    }
+
+
+    .popup_mysatus {
+        width: 95vw;
+        height: 90vh;
+    }
+
+
+    .popup_mysatu3 {
+        width: 96vw;
+        height: 88vh;
+    }
+
+
+    .popup_mysatu4 {
+        width: 96vw !important;
+        height: 88vh !important;
+    }
+
+
+    .game-map {
+        width: 800px;
+        height: 600px;
+
+        transform:
+            translate(-50%, -50%)
+            scale(.43);
+
+        transform-origin: center center;
+    }
+
+
+    .level-popup-box {
+        width: 97vw;
+        height: 94vh;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE LANDSCAPE
+========================================================= */
+
+@media screen and (max-width: 768px) and (orientation: landscape) {
+
+    .nav {
+        top: 5px;
+        left: 10px;
+        margin-top: 40px;
+
+        transform: scale(.6);
+    }
+
+
+    .datetime {
+        top: 5px;
+        right: 8px;
+
+        width: 160px;
+    }
+
+    #clock {
+        font-size: 20px;
+    }
+
+
+    .Hp-box {
+        margin-top: 10px;
+        margin-left: 75px;
+
+        width: 300px;
+        height: 20px;
+    }
+
+
+    #Hp-text {
+        top: 5px;
+        left: 5px;
+
+        width: 400px;
+        height: 35px;
+
+        padding-top: 10px;
+        font-size: 10px;
+    }
+
+
+    .popup_mysatus {
+        height: 92vh;
+    }
+
+
+    .popup_mysatu3 {
+        height: 92vh;
+    }
+
+
+    .popup_mysatu4 {
+        height: 92vh !important;
+    }
+
+
+    .level-popup-box {
+        height: 94vh;
+    }
+
+
+    .game-map {
+        transform:
+            translate(-50%, -50%)
+            scale(.55);
+    }
+
+}
+
+
+/* =========================================================
+   SHORT SCREEN
+========================================================= */
+
+@media screen and (max-height: 700px) and (max-width: 768px) {
+
+    .popup_mysatus {
+        height: 94vh;
+    }
+
+    .popup_mysatu3 {
+        height: 94vh;
+    }
+
+    .popup_mysatu4 {
+        height: 94vh !important;
+    }
+
+    .level-popup-box {
+        height: 94vh;
+    }
+
 }

@@ -289,7 +289,6 @@ const levelPopupContent =
     document.getElementById("levelPopupContent");
 
 function openLevel(level) {
-
     levelPopup.classList.add("show");
     if(level === 1){
     levelPopupContent.innerHTML = `
@@ -315,21 +314,6 @@ function openLevel(level) {
                     alt="Computer Education Student Resume">
             </div>
 
-            <div class="document-item">
-                <iframe
-                    src="png/COMEDU.pdf"
-                    class="pdf-viewer"
-                    title="COMEDU PDF">
-                </iframe>
-            </div>
-        </div>
-
-        <div class="document-item">
-            <img
-                src="png/project.png"
-                class="resume-image"
-                alt="Project">
-        </div>
     `;
 
 }
@@ -337,14 +321,21 @@ function openLevel(level) {
     else if(level === 3){
         levelPopupContent.innerHTML = `
 
-            <div class="level2-content">
+    <div class="level2-content pdf-container">
             <div class="document-item">
-                <video width="640" height="360" controls poster="thumbnail.jpg">
-                    <source src="mp4/Hari_v0.2.mp4" type="video/mp4">
-                </video>
             </div>
 
             <div class="proj">
+            <h1 class="h12">1. Hari AI</h1>
+
+            
+                <video width="640" height="360" controls poster="thumbnail.jpg">
+                    <source src="mp4/Hari_v0.2.mp4" type="video/mp4">
+                </video>
+            
+
+            <p class="proj-end"></p>
+            
                 <ol>
                     <li>
                         <strong>Hari AI is not limited to using APIs.</strong>
@@ -365,6 +356,7 @@ function openLevel(level) {
                         and maintain context from previous conversations.
                     </li>
                 </ol>
+
                 <p class="proj-end">
                     This is just a small project, but it is a project that I am continuing
                     to develop and improve.
@@ -375,6 +367,103 @@ function openLevel(level) {
                 <img width="640" height="360" src="png/hati12.png" >
             </div>
 
+            <div class="proj">
+                <ol>
+                    <h1 class="h12">
+                        2. START2024 - TJ-SSF2024
+                    </h1>
+                </ol>
+            </div>
+
+        
+            <img width="640" height="460" src="png/TJ2.jpg" >
+        
+
+            <video width="640" height="360" controls poster="thumbnail.jpg">
+                    <source src="mp4/TJ1.mp4" type="video/mp4">
+            </video>
+
+            <video width="640" height="360" controls poster="thumbnail.jpg">
+                    <source src="mp4/TJ.mp4" type="video/mp4">
+            </video>
+
+
+            <img width="640" height="360" src="img/awards/img3.png">
+
+            
+
+            <br>
+            <h1 class="h12">3. API Spring boot Query</h1>
+
+            <img width="640" height="360" src="png/APItest.png">
+
+
+            <h1 class="h12">Database Mariadb</h1>
+            <img width="640" height="360" src="png/DatabaseMRDB.png">
+
+            <h1 class="h12">Spring Database Connection</h1>
+            <img width="640" height="360" src="png/connecdatabase.png">
+
+            <h1 class="h12">Ex Repository</h1>
+            <img width="640" height="360" src="png/Repository.png">
+
+            <h1 class="h12">Postman</h1>
+            <img width="640" height="360" src="png/Postman.png">
+
+            <video width="640" height="360" controls poster="thumbnail.jpg">
+                <source src="mp4/api1.mp4" type="video/mp4">
+            </video>
+
+
+            <h1 class="h12">About Project</h1>
+
+            <div class="proj">
+            <ol>
+                <li>
+                    <strong>Frontend</strong>
+
+                    <a href="https://github.com/xiaoxi4744-dev/Frontend_Spring_testAPI/tree/main" target="_blank">
+                        <button width="100" height="300">Click Frontend Spring Test API CODE ON MY Github</button>
+                    </a>
+                    
+                </li>
+
+                <li>
+                    <strong>Backend</strong>
+                    <a href="https://github.com/xiaoxi4744-dev/Project_API_Spring" target="_blank">
+                        <button width="100" height="300">Click Backend Spring Test API CODE ON MY Github</button>
+                    </a>
+                </li>
+
+                <li>
+                    <strong>Database From my server ubuntu</strong>
+                    
+                </li>
+            </ol>
+            </div>
+
+
+            <h1 class="h12">Project Centuries</h1>
+            <img width="640" height="360" src="png/Centurie.png">
+
+            <h1 class="h12">Diagram Centuries</h1>
+            <img width="640" height="360" src="png/D1">
+
+            <p>English Centuries is a school management system designed to make school activities easier for administrators, teachers, and students. It includes classroom management, an online quiz system, online tests, and a point reward system. The system helps reduce workloads and improve teaching and learning efficiency.</p>
+
+            
+
+            
+
+        
+            
+    </div>
+
+    
+
+            
+            
+
             
 
         `;
@@ -383,19 +472,7 @@ function openLevel(level) {
 
     
     else if(level === 4){
-        levelPopupContent.innerHTML = `
-            <h2>LEVEL 04</h2>
-            <h3>AWARDS</h3>
-            <p>
-                Awards & Recognition
-            </p>
-            <p>
-                START 2024
-            </p>
-            <p>
-                TJ-SSF 2023
-            </p>
-        `;
+        
 
     }
 
